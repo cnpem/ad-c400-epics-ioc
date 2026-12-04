@@ -915,8 +915,10 @@ asynStatus c400drv::get_counts()
         status = send_to_equipment(C400_MSG_COUNTS_ASK, response);
 
         if (response != old_response && status == 0) {
-            old_response = response;
             // cout << "count: " << response << endl;
+
+            status = get_to_equipment(C400_MSG_ENCODER_ASK, 1, encoder);
+            setDoubleParam(P_ENCODER, encoder);
 
             // Allocate NDArray memory
             pImage = this->pNDArrayPool->alloc(2, dims, dataType, 0, NULL);
@@ -948,8 +950,6 @@ asynStatus c400drv::get_counts()
             }
             // Free the image buffer
             pImage->release();
-            status = get_to_equipment(C400_MSG_ENCODER_ASK, 1, encoder);
-            setDoubleParam(P_ENCODER, encoder);
 
             // check the image mode
             if (imageMode == 0) {
@@ -957,6 +957,8 @@ asynStatus c400drv::get_counts()
             } else if (imageMode == 1 && numImagesCounter >= numImages) {
                 setIntegerParam(ADAcquire, 0);
             }
+            
+            old_response = response;
         }
         callParamCallbacks();
         getIntegerParam(ADAcquire, &acquire);
