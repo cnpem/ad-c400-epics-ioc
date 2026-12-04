@@ -63,6 +63,9 @@ dbLoadRecords("NDROIStatN.template",  "P=$(P),R=ROIStat1:4:,PORT=ROISTAT1,ADDR=3
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
 
+# Configure XML
+dbpf $(P)cam1:NDAttributesFile "c400.xml"
+
 # Configure Callbacks
 dbpf $(P)cam1:ArrayCallbacks 1
 dbpf $(P)image1:EnableCallbacks 1

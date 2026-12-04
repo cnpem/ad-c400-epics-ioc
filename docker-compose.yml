@@ -23,3 +23,4 @@ services:
           $(C400)/db/c400.db
         IOC_CMDS:
           /opt/epics/modules/c400/iocs/c400IOC/iocBoot/iocc400/st.cmd
+          /opt/epics/modules/c400/iocs/c400IOC/iocBoot/iocc400/c400.xml
