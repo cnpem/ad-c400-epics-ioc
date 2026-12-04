@@ -26,19 +26,20 @@
 #MODULES = /path/to/modules
 #MYMODULE = $(MODULES)/my-module
 
+SUPPORT=/opt/epics/modules
+AREA_DETECTOR=$(SUPPORT)/areaDetector
+
+ADCORE=$(AREA_DETECTOR)/ADCore
+ADSUPPORT=$(AREA_DETECTOR)/ADSupport
+ASYN=$(SUPPORT)/asyn
+BUSY=$(SUPPORT)/busy
+CALC=$(SUPPORT)/calc
+
 # If using the sequencer, point SNCSEQ at its top directory:
 #SNCSEQ = $(MODULES)/seq-ver
 
-EPICS_BASE=/usr/local/epics-nfs/base/R7.0.7
-SUPPORT=/usr/local/epics-nfs/modules/R7.0.7/synApps_6_2/synApps/support
-AREA_DETECTOR=$(SUPPORT)/areaDetector-R3-11
-ADCORE=$(AREA_DETECTOR)/ADCore
-ADSUPPORT=$(AREA_DETECTOR)/ADSupport
-ASYN=$(SUPPORT)/asyn-R4-42
-BUSY=$(SUPPORT)/busy-R1-7-3
-CALC=$(SUPPORT)/calc-R3-7-4
-
 # EPICS_BASE should appear last so earlier modules can override stuff:
+EPICS_BASE=/opt/epics/base
 
 # Set RULES here if you want to use build rules from somewhere
 # other than EPICS_BASE:
@@ -48,4 +49,3 @@ CALC=$(SUPPORT)/calc-R3-7-4
 # without having to modify the configure/RELEASE file itself.
 -include $(TOP)/../RELEASE.local
 -include $(TOP)/configure/RELEASE.local
-
