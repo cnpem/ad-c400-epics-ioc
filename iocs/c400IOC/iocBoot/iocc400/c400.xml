@@ -1,0 +1,5 @@
+<?xml version="1.0" standalone="no" ?>
+<Attributes>
+    <Attribute
+        name="Encoder" type="PARAM" source="ENCODER" datatype="DOUBLE" description="Encoder position"/>
+</Attributes>

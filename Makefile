@@ -9,6 +9,10 @@ DIRS += $(wildcard *App)
 DIRS += $(wildcard *Top)
 DIRS += $(wildcard iocBoot)
 
+ifeq ($(BUILD_IOCS), YES)
+DIRS := $(DIRS) $(filter-out $(DIRS), $(wildcard iocs))
+iocs_DEPEND_DIRS += $(wildcard *App)
+endif
 # The build order is controlled by these dependency rules:
 
 # All dirs except configure depend on configure

@@ -2,29 +2,29 @@ TOP=../..
 
 include $(TOP)/configure/CONFIG
 #----------------------------------------
-#  ADD MACRO DEFINITIONS BELOW HERE
-PROD_NAME = c400
+#  ADD MACRO DEFINITIONS AFTER THIS LINE
+#=============================
 
-# Build the IOC application
-PROD_IOC = c400
+#==================================================
+# build a support library
 
+LIBRARY_IOC += c400
+
+# xxxRecord.h will be created from xxxRecord.dbd
+#DBDINC += xxxRecord
+# install c400.dbd into <top>/dbd
 DBD += c400.dbd
 
-$(PROD_NAME)_DBD += c400drv.dbd
-$(PROD_NAME)_DBD += drvAsynIPPort.dbd
+# specify all source files to be compiled and added to the library
+#c400_SRCS += xxx
+c400_SRCS += c400drv.cpp
 
-$(PROD_NAME)_SRCS += c400drv.cpp
-$(PROD_NAME)_SRCS += c400_registerRecordDeviceDriver.cpp
+c400_LIBS += $(EPICS_BASE_IOC_LIBS)
 
-# Build the main IOC entry point where needed
-$(PROD_NAME)_SRCS_DEFAULT += c400Main.cpp
-$(PROD_NAME)_SRCS_vxWorks += -nil-
+include $(ADCORE)/ADApp/commonLibraryMakefile
 
-$(PROD_NAME)_LIBS += $(EPICS_BASE_IOC_LIBS)
-
-include $(ADCORE)/ADApp/commonDriverMakefile
+#===========================
 
 include $(TOP)/configure/RULES
 #----------------------------------------
-#  ADD EXTRA GNUMAKE RULES BELOW HERE
-
+#  ADD RULES AFTER THIS LINE
