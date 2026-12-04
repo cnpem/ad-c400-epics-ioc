@@ -1,14 +1,25 @@
 services:
   ioc:
-    image: ghcr.io/cnpem/ad-c400-epics-ioc
+    image: ghcr.io/cnpem/ad-c400-epics-ioc:${TAG}
     build:
       context: ./
       dockerfile: docker/Dockerfile
       target: dynamic-link
       labels:
-        org.opencontainers.image.source: https://github.com/cnpem/ad-c400-epics-ioc.git
+        org.opencontainers.image.source: https://github.com/cnpem/ad-c400-epics-ioc
       args:
+        RUNTIME_PACKAGES: libxml2 libtiff6
+        IS_MODULE: 1
+        MODULE_NAME: C400
         REPONAME: c400
         RUNDIR: /opt/c400
-        BUILD_STAGE_VERSION: latest
-        RUNTIME_PACKAGES: libxml2 libtiff5
+        IS_IOC_AREADETECTOR: 1
+        IOC_DBDS:
+          c400.dbd
+          drvAsynIPPort.dbd
+        IOC_LIBS:
+          c400
+        IOC_DBS:
+          $(C400)/db/c400.db
+        IOC_CMDS:
+          /opt/epics/modules/c400/iocs/c400IOC/iocBoot/iocc400/st.cmd
