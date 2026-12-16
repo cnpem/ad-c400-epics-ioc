@@ -60,13 +60,6 @@ dbLoadRecords("NDROIStatN.template",  "P=$(PREFIX),R=ROIStat1:2:,PORT=ROISTAT1,A
 dbLoadRecords("NDROIStatN.template",  "P=$(PREFIX),R=ROIStat1:3:,PORT=ROISTAT1,ADDR=2,TIMEOUT=1,NCHANS=4")
 dbLoadRecords("NDROIStatN.template",  "P=$(PREFIX),R=ROIStat1:4:,PORT=ROISTAT1,ADDR=3,TIMEOUT=1,NCHANS=4")
 
-# asyn record for troubleshooting
-#dbLoadRecords("$(ASYN)/db/asynRecord.db","P=$(PREFIX),R=asyn_1,PORT=$(PORT),ADDR=0,OMAX=256,IMAX=256")
-
-# Turn on asyn trace
-#asynSetTraceMask("$(PORT)",0,0x21)
-#asynSetTraceIOMask("$(PORT)",0,1)
-
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
 
@@ -91,7 +84,6 @@ dbpf $(PREFIX)ROIStat1:1:MinX 0
 dbpf $(PREFIX)ROIStat1:1:MinY 0
 dbpf $(PREFIX)ROIStat1:1:SizeX 1
 dbpf $(PREFIX)ROIStat1:1:SizeY 1
-#dbgf $(PREFIX)ROIStat1:1:Net_RBV
 
 # Configure ROIStat1:2 - Channel 2
 dbpf $(PREFIX)ROIStat1:2:Use 1
@@ -99,7 +91,6 @@ dbpf $(PREFIX)ROIStat1:2:MinX 0
 dbpf $(PREFIX)ROIStat1:2:MinY 1
 dbpf $(PREFIX)ROIStat1:2:SizeX 1
 dbpf $(PREFIX)ROIStat1:2:SizeY 1
-#dbgf $(PREFIX)ROIStat1:2:Net_RBV
 
 # Configure ROIStat1:3 - Channel 3
 dbpf $(PREFIX)ROIStat1:3:Use 1
@@ -107,7 +98,6 @@ dbpf $(PREFIX)ROIStat1:3:MinX 0
 dbpf $(PREFIX)ROIStat1:3:MinY 2
 dbpf $(PREFIX)ROIStat1:3:SizeX 1
 dbpf $(PREFIX)ROIStat1:3:SizeY 1
-#dbgf $(PREFIX)ROIStat1:3:Net_RBV
 
 # Configure ROIStat1:4 - Channel 4
 dbpf $(PREFIX)ROIStat1:4:Use 1
@@ -115,20 +105,3 @@ dbpf $(PREFIX)ROIStat1:4:MinX 0
 dbpf $(PREFIX)ROIStat1:4:MinY 3
 dbpf $(PREFIX)ROIStat1:4:SizeX 1
 dbpf $(PREFIX)ROIStat1:4:SizeY 1
-#dbgf $(PREFIX)ROIStat1:4:Net_RBV
-
-# Configure HDF5
-dbpf $(PREFIX)HDF1:DataType 4
-dbpf $(PREFIX)HDF1:FileName "test"
-dbpf $(PREFIX)HDF1:FilePath "/var/"
-dbpf $(PREFIX)HDF1:FileTemplate "%s%s%d.hdf5"
-dbpf $(PREFIX)HDF1:AutoIncrement 1
-dbpf $(PREFIX)HDF1:LazyOpen 1
-dbpf $(PREFIX)HDF1:FileWriteMode "Stream"
-
-#dbpf $(PREFIX)cam1:AcquireTime 0.1
-#dbpf $(PREFIX)cam1:ImageMode 2
-#dbpf $(PREFIX)cam1:NumImages 600
-#dbpf $(PREFIX)HDF1:NumCapture 600
-#dbpf $(PREFIX)HDF1:Capture 1
-#dbpf $(PREFIX)cam1:Acquire 1
