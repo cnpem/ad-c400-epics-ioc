@@ -1,6 +1,6 @@
 services:
   ioc:
-    image: ghcr.io/cnpem/ad-c400-epics-ioc
+    image: ghcr.io/cnpem/ad-c400-epics-ioc:${TAG}
     build:
       context: ./
       dockerfile: docker/Dockerfile
